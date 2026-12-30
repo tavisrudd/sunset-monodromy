@@ -1,0 +1,16 @@
+.smn svg { max-width:520px; margin:0 auto }
+.smn svg text { text-anchor:middle; dominant-baseline:central }
+.smn .patch { fill:var(--wash) }
+.smn .quiet { fill:var(--muted) }
+.smn path { fill:none }
+.smn .alone { stroke:var(--blue); stroke-width:1.8 }
+.smn .tied { stroke:var(--rust); stroke-width:1.8; stroke-dasharray:6 4 }
+.smn .chosen { stroke-width:3.4 }
+.smn .vertex { fill:var(--ink) }
+.smn .reached { fill:var(--blue) }
+.smn .missed { fill:var(--muted) }
+.smn .home { stroke:var(--muted); stroke-width:1.4; stroke-dasharray:4 3 }
+.smn .moved { stroke:var(--rust); stroke-width:2 }
+.smn .image { fill:none; stroke:var(--rust); stroke-width:2 }
+.smn button[aria-disabled=true] { color:var(--muted) }
+#reader .smn [hidden] { display:none }

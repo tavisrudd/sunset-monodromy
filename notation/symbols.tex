@@ -1,0 +1,2030 @@
+% Scoped symbol definitions for "Integral Monodromy of the Two-Dimensional Sunset Pencil".
+
+% --- Abstract ---
+\ReaderSymbol{paper-start}{n}
+  {Number of edges}{Integer $\ge3$}
+  {The number of parallel edges of the sunset graph.}
+  {}
+  {sec:question}
+
+% --- Section 1: A question about a single pencil ---
+\ReaderUse{sec:question}{paper-start}{n}
+\ReaderSymbol{sec:question}{i}
+  {Edge index}{Integer $1\le i\le n$}
+  {Runs over the edges of the graph.}
+  {}
+  {sec:question}
+\ReaderSymbol{sec:question}{j}
+  {Group index}{Integer $1\le j\le l$}
+  {Runs over the groups of edges of equal mass.}
+  {}
+  {sec:system}
+\ReaderSymbol{sec:question}{m_i}
+  {Mass}{Positive real number}
+  {The mass of edge $i$. The masses stay fixed.}
+  {}
+  {sec:question}
+\ReaderAlias{sec:question}{m_i}{m_1}
+\ReaderAlias{sec:question}{m_i}{m_n}
+\ReaderSymbol{sec:question}{s}
+  {External momentum squared}{Complex parameter}
+  {The parameter of the pencil. The monodromy comes from loops of $s$.}
+  {}
+  {sec:question}
+\ReaderSymbol{sec:question}{G}
+  {Closed period}{Function of $s$}
+  {The expectation of $1/(s-|\sum_i m_ie^{\ii\theta_i}|^2)$ over the angles, for large $s$, and its continuations.}
+  {}
+  {sec:question}
+\ReaderSymbol{sec:question}{\E}
+  {Expectation}{Mean value}
+  {The mean over independent uniform angles $\theta_i$.}
+  {}
+  {sec:question}
+\ReaderSymbol{sec:question}{\theta_i}
+  {Edge angle}{Uniform angle}
+  {The angle attached to edge $i$. The angles are independent.}
+  {}
+  {sec:question}
+\ReaderSymbol{sec:question}{e}
+  {Exponential base}{Constant}
+  {The base of the natural logarithm.}
+  {}
+  {sec:question}
+\ReaderSymbol{sec:question}{h}
+  {Middle dimension}{Integer $n-2$}
+  {The complex dimension of the hypersurface $X_s$, so its middle homology is in degree $h$.}
+  {}
+  {sec:system}
+\ReaderSymbol{sec:question}{p}
+  {Dimension of the projective space}{Integer $n-1$}
+  {The pencil lies in $\PP^p$.}
+  {}
+  {sec:system}
+\ReaderSymbol{sec:question}{\PP}
+  {Projective space}{Complex variety}
+  {$\PP^p$ is the complex projective space of dimension $p$.}
+  {}
+  {sec:system}
+\ReaderSymbol{sec:question}{X_s}
+  {Fibre of the pencil}{Smooth projective variety}
+  {The smooth projective resolution of the hypersurface (1) at the parameter $s$.}
+  {}
+  {sec:system}
+\ReaderSymbol{sec:question}{\eta_s}
+  {Residue form}{Algebraic form on $X_s$}
+  {The residue of the projective volume form divided by the left side of the pencil equation. It generates the top Hodge line of $X_s$.}
+  {}
+  {sec:system}
+\ReaderSymbol{sec:question}{n_j}
+  {Multiplicity}{Positive integer}
+  {The number of edges with the $j$th distinct mass.}
+  {}
+  {sec:system}
+\ReaderAlias{sec:question}{n_j}{n_1}
+\ReaderAlias{sec:question}{n_j}{n_l}
+\ReaderSymbol{sec:question}{l}
+  {Number of distinct masses}{Positive integer}
+  {The number of groups of edges of equal mass.}
+  {}
+  {sec:system}
+\ReaderSymbol{sec:question}{d}
+  {Period rank}{Positive integer}
+  {The number defined in (2). It is the scalar order of the period equation and the dimension of $T$.}
+  {}
+  {eq:rank}
+\ReaderSymbol{sec:question}{T}
+  {Period subsystem}{Local subsystem of $H^h(X_s)$}
+  {The simple complex local subsystem that contains the top Hodge line. Section 2 proves that it is defined over $\Q$.}
+  {}
+  {sec:system}
+\ReaderSymbol{sec:question}{\Lambda}
+  {Full homology lattice}{Free abelian group}
+  {The middle homology $H_h(X_s,\Z)$ modulo torsion.}
+  {}
+  {sec:system}
+\ReaderSymbol{sec:question}{\Lat}
+  {Period lattice}{Sublattice of $\Lambda$}
+  {The saturated lattice $\Lambda\cap T$.}
+  {}
+  {sec:system}
+\ReaderSymbol{sec:question}{\Gamma}
+  {Monodromy group}{Group of isometries of $\Lat$}
+  {The image of the fundamental group of the smooth momentum line on $\Lat$.}
+  {}
+  {sec:system}
+\ReaderSymbol{sec:question}{\Q}
+  {Rational numbers}{Field}
+  {The field of rational numbers.}
+  {}
+  {sec:system}
+\ReaderSymbol{sec:question}{\Z}
+  {Integers}{Ring}
+  {The ring of integers.}
+  {}
+  {sec:system}
+\ReaderSymbol{sec:question}{\C}
+  {Complex numbers}{Field}
+  {The field of complex numbers.}
+  {}
+  {sec:results}
+
+% --- sec:system ---
+\ReaderSymbol{sec:system}{x_i}
+  {Homogeneous coordinate}{Coordinate on $\PP^p$}
+  {The coordinate of edge $i$ in the pencil equation.}
+  {}
+  {eq:pencil}
+\ReaderSymbol{sec:system}{f}
+  {Local defining function}{Function}
+  {A local equation of the hypersurface, used to normalize the residue.}
+  {}
+  {sec:system}
+\ReaderSymbol{sec:system}{B}
+  {Multiplicity polynomial}{Polynomial with integer coefficients}
+  {The product of $1+x+\cdots+x^{n_j}$ over the distinct masses.}
+  {}
+  {eq:rank}
+\ReaderSymbol{sec:system}{B_i}
+  {Coefficient of the multiplicity polynomial}{Nonnegative integer}
+  {The coefficient of $x^i$ in $B$.}
+  {}
+  {eq:rank}
+\ReaderAlias{sec:system}{B_i}{B_{\lfloor n/2\rfloor}}
+\ReaderAlias{sec:system}{B_i}{B_{\lfloor(n-1)/2\rfloor}}
+\ReaderSymbol{sec:system}{x}
+  {Polynomial variable}{Formal variable}
+  {The variable of the polynomial $B$.}
+  {}
+  {eq:rank}
+\ReaderSymbol{sec:system}{H^h}
+  {Middle cohomology}{Cohomology group}
+  {The cohomology of the fibre in degree $h$.}
+  {}
+  {sec:system}
+\ReaderSymbol{sec:system}{H_h}
+  {Middle homology}{Homology group}
+  {The homology of the fibre in degree $h$.}
+  {}
+  {sec:system}
+
+% --- eq:rank ---
+\ReaderSymbol{eq:rank}{i}
+  {Exponent}{Nonnegative integer}
+  {The degree whose coefficient in $B$ is taken.}
+  {}
+  {eq:rank}
+
+% --- th:all ---
+\ReaderSymbol{th:all}{\Sp_d}
+  {Symplectic group}{Complex algebraic group}
+  {The isometries of a nondegenerate alternating form in dimension $d$.}
+  {}
+  {th:all}
+\ReaderSymbol{th:all}{\Orth_d}
+  {Orthogonal group}{Complex algebraic group}
+  {The isometries of a nondegenerate symmetric form in dimension $d$.}
+  {}
+  {th:all}
+\ReaderSymbol{th:all}{h^{j,h-j}}
+  {Hodge number}{Nonnegative integer}
+  {The dimension of the part of $T$ of Hodge type $(j,h-j)$.}
+  {}
+  {th:all}
+\ReaderUse{th:all}{sec:system}{B_i}
+\ReaderAlias{th:all}{B_i}{B_{\min(j,h-j)}}
+\ReaderSymbol{th:all}{U}
+  {Monodromy at infinity}{Linear operator}
+  {Transport once counterclockwise in $t=1/s$ about zero, acting on homology.}
+  {}
+  {th:all}
+\ReaderSymbol{th:all}{t}
+  {Coordinate at infinity}{Complex parameter $1/s$}
+  {The inverse of the momentum squared.}
+  {}
+  {th:all}
+\ReaderSymbol{th:all}{I}
+  {Identity}{Linear operator}
+  {The identity operator.}
+  {}
+  {th:all}
+
+% --- sec:results ---
+\ReaderSymbol{sec:results}{\delta}
+  {Vanishing sphere}{Class in $\Lat$}
+  {The positive real sphere on a large positive fibre. It shrinks at $s_*$.}
+  {}
+  {sec:results}
+\ReaderSymbol{sec:results}{\gamma}
+  {Crossing torus}{Primitive class in $\Lat$}
+  {A small real torus near a deepest crossing over infinity. It meets $\delta$ once.}
+  {}
+  {sec:results}
+\ReaderSymbol{sec:results}{s_*}
+  {First threshold}{Positive real number}
+  {The square $(\sum m_i)^2$ of the sum of all masses, where $\delta$ shrinks.}
+  {}
+  {sec:results}
+\ReaderSymbol{sec:results}{q_i}
+  {Scaled squared mass}{Complex coordinate}
+  {The ratio $m_i^2/s$, now allowed to vary near the origin. Equal masses vary together.}
+  {}
+  {sec:results}
+\ReaderSymbol{sec:results}{V_j}
+  {Winding operator}{Linear operator}
+  {The action of one common turn of all $q_i$ in group $j$.}
+  {}
+  {sec:results}
+\ReaderSymbol{sec:results}{V^a}
+  {Product of winding operators}{Linear operator}
+  {The product $\prod_jV_j^{a_j}$ for a winding vector $a$.}
+  {}
+  {sec:results}
+\ReaderSymbol{sec:results}{a}
+  {Winding vector}{Vector in $\Z^l$}
+  {Its entry $a_j$ counts the turns of group $j$.}
+  {}
+  {sec:results}
+\ReaderSymbol{sec:results}{\bar a}
+  {Winding vector on the edges}{Vector in $\Z^n$}
+  {The entries of $a$, each repeated on all edges of its group.}
+  {}
+  {sec:results}
+\ReaderSymbol{sec:results}{\chi}
+  {Intersection polynomial}{Polynomial in $n$ variables}
+  {The sum of three products in (3). It gives the intersection numbers of the translates up to the sign $\sigma$.}
+  {}
+  {eq:chi}
+\ReaderSymbol{sec:results}{\sigma}
+  {Orientation sign}{$1$ or $-1$}
+  {The sign $(-1)^{h(h+1)/2}$.}
+  {}
+  {eq:chi}
+\ReaderSymbol{sec:results}{\Gamma_1}
+  {Congruence subgroup}{Subgroup of $\operatorname{SL}_2(\Z)$}
+  {The usual notation of modular group theory. $\Gamma_1(6)^{+3}$ is the group that the cited work records for four equal masses.}
+  {}
+  {sec:results}
+
+% --- eq:chi ---
+\ReaderSymbol{eq:chi}{x_i}
+  {Variable of the polynomial}{Formal variable}
+  {The $i$th argument of $\chi$, one for each edge.}
+  {}
+  {eq:chi}
+\ReaderSymbol{eq:chi}{x}
+  {Argument vector}{Vector with $n$ entries}
+  {The argument $(x_1,\ldots,x_n)$ of $\chi$.}
+  {}
+  {eq:chi}
+
+% --- th:pair ---
+\ReaderSymbol{th:pair}{\orb}
+  {Translate lattice}{Sublattice of $\Lat$}
+  {The lattice generated by all translates $\delta_a$.}
+  {}
+  {th:pair}
+\ReaderSymbol{th:pair}{\delta_a}
+  {Translate of the sphere}{Class in $\Lat$}
+  {The image $V^a\delta$ of the sphere under the winding $a$.}
+  {}
+  {th:pair}
+\ReaderAlias{th:pair}{\delta_a}{\delta_b}
+\ReaderSymbol{th:pair}{\bar b}
+  {Second winding vector on the edges}{Vector in $\Z^n$}
+  {The entries of $b$, each repeated on all edges of its group.}
+  {}
+  {th:pair}
+\ReaderSymbol{th:pair}{k}
+  {Product index}{Integer $0\le k\le(n-3)/2$}
+  {The outer index of the product for the index of $\orb$.}
+  {}
+  {th:pair}
+\ReaderSymbol{th:pair}{i}
+  {Inner product index}{Integer $0\le i\le k$}
+  {The inner index of the product for the index of $\orb$.}
+  {}
+  {th:pair}
+
+% --- Section 2: One threshold determines the algebraic group ---
+\ReaderUse{sec:group}{sec:question}{n}
+\ReaderUse{sec:group}{sec:question}{i}
+\ReaderUse{sec:group}{sec:question}{m_i}
+\ReaderAlias{sec:group}{m_i}{m_j}
+\ReaderUse{sec:group}{sec:question}{s}
+\ReaderUse{sec:group}{sec:question}{G}
+\ReaderUse{sec:group}{sec:question}{T}
+\ReaderUse{sec:group}{sec:question}{d}
+\ReaderUse{sec:group}{sec:question}{\C}
+\ReaderUse{sec:group}{sec:question}{\Q}
+\ReaderUse{sec:group}{sec:question}{e}
+\ReaderUse{sec:group}{sec:results}{s_*}
+\ReaderUse{sec:group}{sec:results}{\delta}
+\ReaderSymbol{sec:group}{j}
+  {Second edge index}{Integer}
+  {Runs over the edges after $i$ in a sum over pairs.}
+  {}
+  {sec:vanishing}
+\ReaderSymbol{sec:group}{\eta}
+  {Residue form}{Section of the bundle of $T$}
+  {The residue $\eta_s$ of Section 1, as a section that depends on $s$.}
+  {}
+  {sec:system}
+\ReaderSymbol{sec:group}{T^\vee}
+  {Dual of the period subsystem}{Local system}
+  {The dual of $T$. It maps injectively to germs of periods of $\eta$.}
+  {}
+  {sec:rank}
+\ReaderSymbol{sec:group}{\nabla}
+  {Gauss–Manin differentiation}{Connection in $s$}
+  {Differentiates cohomology classes along the pencil.}
+  {}
+  {sec:rank}
+\ReaderSymbol{sec:group}{\theta_i}
+  {Edge angle}{Real coordinate}
+  {The angle of edge $i$ on the torus, normalized by $\theta_n=0$.}
+  {}
+  {sec:vanishing}
+\ReaderAlias{sec:group}{\theta_i}{\theta_n}
+\ReaderAlias{sec:group}{\theta_i}{\theta_j}
+\ReaderSymbol{sec:group}{\theta}
+  {Angle vector}{Real vector}
+  {The vector of all angles, small near the aligned point.}
+  {}
+  {sec:vanishing}
+\ReaderSymbol{sec:group}{O}
+  {Order bound}{Error term}
+  {A term bounded by a constant times its argument.}
+  {}
+  {sec:vanishing}
+\ReaderSymbol{sec:group}{x_i}
+  {Positive torus coordinate}{Positive real number}
+  {The homogeneous coordinate of the pencil, here on the positive real torus.}
+  {}
+  {sec:vanishing}
+\ReaderSymbol{sec:group}{r_i}
+  {Log coordinate}{Real number}
+  {The logarithm of $m_ix_i$, normalized by $r_n=0$.}
+  {}
+  {sec:vanishing}
+\ReaderAlias{sec:group}{r_i}{r_n}
+\ReaderSymbol{sec:group}{r}
+  {Vector of log coordinates}{Real vector}
+  {The vector with entries $r_i$.}
+  {}
+  {sec:vanishing}
+\ReaderSymbol{sec:group}{f}
+  {Product of the two sums}{Positive function of $r$}
+  {The product $(\sum m_ie^{r_i})(\sum m_ie^{-r_i})$. The fibre over $s$ is $f=s$ on the positive torus.}
+  {}
+  {sec:vanishing}
+\ReaderSymbol{sec:group}{L}
+  {Logarithm of the function f}{Strictly convex function of $r$}
+  {$L(r)=\log f(r)$.}
+  {}
+  {sec:vanishing}
+\ReaderSymbol{sec:group}{M}
+  {Local monodromy}{Linear operator}
+  {The transformation around the first threshold $s_*$.}
+  {}
+  {eq:pl}
+\ReaderSymbol{sec:group}{x}
+  {Middle class}{Element of the middle lattice}
+  {The class on which the local transformation acts.}
+  {}
+  {eq:pl}
+\ReaderSymbol{sec:group}{\epsilon}
+  {Picard–Lefschetz sign}{$1$ or $-1$}
+  {The sign in the formula for the local monodromy.}
+  {}
+  {eq:pl}
+\ReaderSymbol{sec:group}{I}
+  {Identity}{Linear operator}
+  {The identity operator.}
+  {}
+  {sec:vanishing}
+
+% --- passage:germ ---
+\ReaderSymbol{passage:germ}{x}
+  {Squared radius}{Nonnegative real number}
+  {The squared radius in real Morse coordinates near the maximum on the angle torus.}
+  {}
+  {passage:germ}
+\ReaderSymbol{passage:germ}{b}
+  {Upper limit}{Positive real number}
+  {The end of the range of the squared radius in the local integral.}
+  {}
+  {passage:germ}
+\ReaderSymbol{passage:germ}{g}
+  {Local weight}{Analytic function}
+  {The analytic factor of the integrand, positive at zero.}
+  {}
+  {passage:germ}
+\ReaderSymbol{passage:germ}{z}
+  {Local parameter}{Complex number}
+  {The distance $s-s_*$ from the threshold.}
+  {}
+  {passage:germ}
+\ReaderSymbol{passage:germ}{k}
+  {Integral part of the exponent}{Nonnegative integer}
+  {The exponent $(n-3)/2$ is $k$ for odd $n$ and $k+1/2$ for even $n$.}
+  {}
+  {passage:germ}
+\ReaderSymbol{passage:germ}{\pi}
+  {Circle constant}{Real number}
+  {The ratio of circumference to diameter.}
+  {}
+  {passage:germ}
+
+% --- sec:lie ---
+\ReaderSymbol{sec:lie}{V}
+  {Complex fibre}{Complex vector space}
+  {A complex fibre of the local system $T$.}
+  {}
+  {sec:lie}
+\ReaderSymbol{sec:lie}{G_0}
+  {Connected monodromy group}{Complex algebraic group}
+  {The connected algebraic monodromy group, acting on $V$.}
+  {}
+  {sec:lie}
+\ReaderSymbol{sec:lie}{\mathfrak g}
+  {Lie algebra}{Lie subalgebra}
+  {The Lie algebra of $G_0$.}
+  {}
+  {sec:lie}
+\ReaderSymbol{sec:lie}{\mathfrak{sp}}
+  {Symplectic Lie algebra}{Lie algebra}
+  {Identified with the symmetric square of $V$.}
+  {}
+  {sec:lie}
+\ReaderSymbol{sec:lie}{\mathfrak{so}}
+  {Orthogonal Lie algebra}{Lie algebra}
+  {Identified with the exterior square of $V$.}
+  {}
+  {sec:lie}
+\ReaderSymbol{sec:lie}{v}
+  {Vanishing vector}{Nonzero vector in $V$}
+  {A vector on the vanishing line. For even $n$ it is normalized to square one.}
+  {}
+  {sec:lie}
+\ReaderSymbol{sec:lie}{w}
+  {Second vector}{Vector in $V$}
+  {For odd $n$ a vector in the orbit $G_0v$. In the formula for $v\wedge w$ it is any vector.}
+  {}
+  {sec:lie}
+\ReaderSymbol{sec:lie}{x}
+  {Vector acted on}{Vector in $V$}
+  {The argument of the transformation $v\wedge w$.}
+  {}
+  {sec:lie}
+\ReaderSymbol{sec:lie}{X}
+  {Lie algebra element}{Element of $\mathfrak g$}
+  {An arbitrary element of the monodromy Lie algebra.}
+  {}
+  {sec:lie}
+\ReaderSymbol{sec:lie}{E}
+  {Image of the vanishing vector}{Subspace of $V$}
+  {The space $\mathfrak gv$.}
+  {}
+  {sec:lie}
+
+% --- Section 3: A semistable model at infinity ---
+\ReaderUse{sec:limit}{sec:question}{n}
+\ReaderUse{sec:limit}{sec:question}{h}
+\ReaderUse{sec:limit}{sec:question}{p}
+\ReaderUse{sec:limit}{sec:question}{s}
+\ReaderUse{sec:limit}{sec:question}{T}
+\ReaderSymbol{sec:limit}{\PP}
+  {Projective space}{Complex projective space}
+  {$\PP^k$ is the complex projective space of dimension $k$, and $\PP^1$ is the line of the parameter $t=1/s$.}
+  {}
+  {sec:limit}
+\ReaderUse{sec:limit}{th:all}{t}
+\ReaderUse{sec:limit}{th:all}{U}
+\ReaderUse{sec:limit}{th:all}{h^{j,h-j}}
+\ReaderSymbol{sec:limit}{\Gr^W_{2j}}
+  {Weight graded piece}{Vector space}
+  {The piece of weight $2j$ for the monodromy weight filtration $W$ centred at $h$.}
+  {}
+  {sec:limit}
+\ReaderAlias{sec:limit}{\Gr^W_{2j}}{\Gr^W_{2h}}
+\ReaderSymbol{sec:limit}{T_{\lim}}
+  {Limit of the period subsystem}{Limiting mixed Hodge structure}
+  {The limit of $T$ at $t=0$.}
+  {}
+  {sec:limit}
+
+% --- proof-prop:semi ---
+\ReaderSymbol{proof-prop:semi}{m_i}
+  {Mass}{Positive real number}
+  {The mass of an edge, after the relabelling of the chart.}
+  {}
+  {sec:question}
+\ReaderAlias{proof-prop:semi}{m_i}{m_1}
+\ReaderAlias{proof-prop:semi}{m_i}{m_j}
+\ReaderSymbol{proof-prop:semi}{x_j}
+  {Homogeneous coordinate}{Coordinate on $\PP^p$}
+  {In a permutation chart $x_1=1$ and $x_j=t_1\cdots t_{j-1}$.}
+  {}
+  {proof-prop:semi}
+\ReaderAlias{proof-prop:semi}{x_j}{x_1}
+\ReaderSymbol{proof-prop:semi}{j}
+  {Edge index}{Integer}
+  {Runs over the edges in the order of the chart.}
+  {}
+  {proof-prop:semi}
+\ReaderSymbol{proof-prop:semi}{i}
+  {Coordinate index}{Integer}
+  {Labels a coordinate $t_i$ or $z_i$ of the chart.}
+  {}
+  {proof-prop:semi}
+\ReaderSymbol{proof-prop:semi}{t_i}
+  {Chart coordinate}{Local coordinate, $1\le i\le p$}
+  {A coordinate of the permutation chart.}
+  {}
+  {proof-prop:semi}
+\ReaderAlias{proof-prop:semi}{t_i}{t_1}
+\ReaderAlias{proof-prop:semi}{t_i}{t_{j-1}}
+\ReaderAlias{proof-prop:semi}{t_i}{t_j}
+\ReaderAlias{proof-prop:semi}{t_i}{t_p}
+\ReaderAlias{proof-prop:semi}{t_i}{t_{i-1}}
+\ReaderAlias{proof-prop:semi}{t_i}{t_{j+1}}
+\ReaderSymbol{proof-prop:semi}{A}
+  {First denominator}{Polynomial in the chart coordinates}
+  {The sum $m_1^2+\sum_{j\ge2}m_j^2t_1\cdots t_{j-1}$.}
+  {}
+  {proof-prop:semi}
+\ReaderSymbol{proof-prop:semi}{B_0}
+  {Second denominator}{Polynomial in the chart coordinates}
+  {The sum $1+\sum_jt_j\cdots t_p$.}
+  {}
+  {proof-prop:semi}
+\ReaderSymbol{proof-prop:semi}{P_0}
+  {Product of the chart coordinates}{Monomial}
+  {The numerator $\prod_it_i$ of the pencil map $t=P_0/(AB_0)$.}
+  {}
+  {proof-prop:semi}
+\ReaderSymbol{proof-prop:semi}{z_i}
+  {Numerator coordinate}{Local coordinate}
+  {One of the distinct coordinates in the numerator of the local pencil map.}
+  {}
+  {proof-prop:semi}
+\ReaderAlias{proof-prop:semi}{z_i}{z_1}
+\ReaderAlias{proof-prop:semi}{z_i}{z_2}
+\ReaderAlias{proof-prop:semi}{z_i}{z_k}
+\ReaderSymbol{proof-prop:semi}{a}
+  {Local equation of the first denominator}{Local coordinate}
+  {Its zeros are the strict transform of $A=0$.}
+  {}
+  {proof-prop:semi}
+\ReaderSymbol{proof-prop:semi}{b}
+  {Local equation of the second denominator}{Local coordinate}
+  {Its zeros are the strict transform of $B_0=0$.}
+  {}
+  {proof-prop:semi}
+\ReaderSymbol{proof-prop:semi}{v}
+  {Coordinate of the first blowup chart}{Local coordinate}
+  {The new coordinate in the chart with $z_1=av$.}
+  {}
+  {proof-prop:semi}
+\ReaderSymbol{proof-prop:semi}{w}
+  {Coordinate of the second blowup chart}{Local coordinate}
+  {The new coordinate in the chart with $a=z_1w$.}
+  {}
+  {proof-prop:semi}
+\ReaderSymbol{proof-prop:semi}{h^{h,0}}
+  {Top Hodge number}{Integer equal to one}
+  {The dimension of the top Hodge line.}
+  {}
+  {proof-prop:semi}
+
+% --- passage:orbit ---
+\ReaderSymbol{passage:orbit}{i}
+  {First zero position}{Integer}
+  {The first chart coordinate that vanishes on the orbit is $t_i$.}
+  {}
+  {passage:orbit}
+\ReaderSymbol{passage:orbit}{j}
+  {Last zero position}{Integer}
+  {The last chart coordinate that vanishes on the orbit is $t_j$.}
+  {}
+  {passage:orbit}
+
+% --- passage:strata ---
+\ReaderSymbol{passage:strata}{j}
+  {Hodge type index}{Integer}
+  {A graded piece of weight $2j$ is of type $(j,j)$.}
+  {}
+  {passage:strata}
+\ReaderSymbol{passage:strata}{E}
+  {Smaller closed step}{Closed set}
+  {The smaller of two consecutive closed steps of the filtration.}
+  {}
+  {passage:strata}
+\ReaderSymbol{passage:strata}{F}
+  {Larger closed step}{Closed set}
+  {The larger of two consecutive closed steps of the filtration.}
+  {}
+  {passage:strata}
+
+% --- Section 4: The top monodromy power in integral coordinates ---
+\ReaderSymbol{sec:top}{\bigwedge_i}
+  {Exterior product}{Product of differential forms}
+  {The wedge product over all coordinates $i$.}
+  {}
+  {sec:torus}
+\ReaderUse{sec:top}{sec:question}{n}
+\ReaderUse{sec:top}{sec:question}{h}
+\ReaderUse{sec:top}{sec:question}{p}
+\ReaderUse{sec:top}{sec:question}{s}
+\ReaderUse{sec:top}{sec:question}{T}
+\ReaderUse{sec:top}{sec:question}{\Lambda}
+\ReaderUse{sec:top}{sec:question}{\Lat}
+\ReaderUse{sec:top}{sec:question}{\Q}
+\ReaderUse{sec:top}{sec:question}{\eta_s}
+\ReaderUse{sec:top}{sec:results}{\delta}
+\ReaderUse{sec:top}{sec:results}{\gamma}
+\ReaderUse{sec:top}{th:all}{U}
+\ReaderUse{sec:top}{th:all}{t}
+\ReaderUse{sec:top}{th:all}{I}
+\ReaderSymbol{sec:top}{i}
+  {Coordinate index}{Integer}
+  {Labels a coordinate $r_i$, $t_i$ or $z_i$.}
+  {}
+  {sec:sphere}
+\ReaderSymbol{sec:top}{z_i}
+  {Coordinate at the crossing}{Local coordinate, $1\le i\le p$}
+  {$z_1=t_1/(AB_0)$ and $z_i=t_i$ for $i>1$, so $t=\prod z_i$.}
+  {}
+  {sec:torus}
+\ReaderAlias{sec:top}{z_i}{z_1}
+\ReaderAlias{sec:top}{z_i}{z_2}
+\ReaderAlias{sec:top}{z_i}{z_p}
+\ReaderSymbol{sec:top}{\pi}
+  {Circle constant}{Real number}
+  {The ratio of circumference to diameter.}
+  {}
+  {sec:torus}
+
+% --- sec:sphere ---
+\ReaderSymbol{sec:sphere}{\partial_R}
+  {Derivative in the level}{Differential operator}
+  {The derivative with respect to $R$.}
+  {}
+  {sec:sphere}
+\ReaderUse{sec:sphere}{sec:group}{r_i}
+\ReaderAlias{sec:sphere}{r_i}{r_1}
+\ReaderAlias{sec:sphere}{r_i}{r_p}
+\ReaderUse{sec:sphere}{sec:group}{r}
+\ReaderUse{sec:sphere}{sec:group}{f}
+\ReaderUse{sec:sphere}{sec:group}{L}
+\ReaderUse{sec:sphere}{sec:group}{O}
+\ReaderSymbol{sec:sphere}{D}
+  {Volume function}{Function of $R$}
+  {$D(R)$ is the ordinary volume of the region where $L\le R$.}
+  {}
+  {sec:sphere}
+\ReaderSymbol{sec:sphere}{R}
+  {Level of the logarithm}{Real number}
+  {The bound on $L$, set to $\log s$ for the period.}
+  {}
+  {sec:sphere}
+\ReaderSymbol{sec:sphere}{w}
+  {Width}{Function on vectors}
+  {The difference between the largest and the smallest coordinate, $w(r)=\max r_i-\min r_i$.}
+  {}
+  {sec:sphere}
+\ReaderSymbol{sec:sphere}{v}
+  {Unit direction}{Euclidean unit vector}
+  {The direction of a ray from the origin.}
+  {}
+  {sec:sphere}
+\ReaderSymbol{sec:sphere}{a}
+  {Radius}{Positive real number}
+  {The length along $v$ at which $L(av)=R$.}
+  {}
+  {sec:sphere}
+
+% --- sec:torus ---
+\ReaderSymbol{sec:torus}{A}
+  {First denominator}{Polynomial in the chart coordinates}
+  {The first factor of the pencil map $t=P_0/(AB_0)$ of Section 3. It is a unit at the crossing.}
+  {}
+  {proof-prop:semi}
+\ReaderSymbol{sec:torus}{B_0}
+  {Second denominator}{Polynomial in the chart coordinates}
+  {The second factor of the pencil map of Section 3. It is a unit at the crossing.}
+  {}
+  {proof-prop:semi}
+\ReaderSymbol{sec:torus}{t_i}
+  {Chart coordinate}{Local coordinate, $1\le i\le p$}
+  {A coordinate of the permutation chart of Section 3.}
+  {}
+  {proof-prop:semi}
+\ReaderAlias{sec:torus}{t_i}{t_1}
+\ReaderSymbol{sec:torus}{t'}
+  {Product before restriction}{Local function}
+  {The product $\prod z_i$ on the total space, before it is set equal to $t$.}
+  {}
+  {sec:torus}
+
+% --- sec:line ---
+\ReaderSymbol{sec:line}{W_0}
+  {Weight zero part}{Subspace of cohomology}
+  {The lowest step of the weight filtration.}
+  {}
+  {sec:line}
+\ReaderSymbol{sec:line}{\mathcal X}
+  {Total space over a disk}{Complex manifold}
+  {The total space restricted to a small disk in the coordinate $t$.}
+  {}
+  {sec:line}
+\ReaderSymbol{sec:line}{X_0}
+  {Central fibre}{Normal crossing variety}
+  {The fibre over $t=0$.}
+  {}
+  {sec:line}
+\ReaderSymbol{sec:line}{X_t}
+  {Nearby fibre}{Smooth projective variety}
+  {The fibre over a small nonzero $t$.}
+  {}
+  {sec:line}
+\ReaderSymbol{sec:line}{K}
+  {Nerve of the cover}{Simplicial complex of dimension at most $h$}
+  {Records which neighbourhoods of the central components meet.}
+  {}
+  {sec:line}
+\ReaderSymbol{sec:line}{H^h}
+  {Middle cohomology}{Cohomology group}
+  {Cohomology in degree $h$.}
+  {}
+  {sec:line}
+\ReaderSymbol{sec:line}{H^h_{\lim}}
+  {Limiting cohomology}{Limiting mixed Hodge structure}
+  {The limit of the middle cohomology at $t=0$.}
+  {}
+  {sec:line}
+\ReaderSymbol{sec:line}{E_1^{h,0}}
+  {Term of the spectral sequence}{Vector space}
+  {The term that holds the incidence cochains on $(h+1)$-fold intersections.}
+  {}
+  {sec:line}
+\ReaderSymbol{sec:line}{\epsilon}
+  {Cutoff radius}{Positive real number}
+  {The partition weights vanish where $|z_i|\ge\epsilon$.}
+  {}
+  {sec:line}
+\ReaderSymbol{sec:line}{u}
+  {Argument of the cutoff}{Real number}
+  {Stands for $|z_i|^2$.}
+  {}
+  {sec:line}
+
+% --- sec:comparison ---
+\ReaderUse{sec:comparison}{sec:results}{\sigma}
+\ReaderSymbol{sec:comparison}{N_\infty}
+  {Logarithm of the monodromy at infinity}{Nilpotent operator}
+  {$\log U$, with $N_\infty^{h+1}=0$.}
+  {}
+  {sec:comparison}
+\ReaderAlias{sec:comparison}{N_\infty}{N_\infty^h}
+\ReaderSymbol{sec:comparison}{a}
+  {Exponent}{Number}
+  {The exponent in $\exp(aN_\infty)$, first an integer.}
+  {}
+  {sec:comparison}
+\ReaderSymbol{sec:comparison}{x}
+  {Middle class}{Element of $\Lambda$}
+  {The class to which the top power is applied.}
+  {}
+  {eq:top}
+
+% --- Section 5: A functional at the first threshold ---
+\ReaderUse{sec:mellin}{sec:results}{\delta}
+\ReaderUse{sec:mellin}{sec:question}{n}
+\ReaderUse{sec:mellin}{sec:question}{i}
+\ReaderUse{sec:mellin}{sec:question}{s}
+\ReaderUse{sec:mellin}{sec:question}{m_i}
+\ReaderUse{sec:mellin}{sec:question}{\C}
+\ReaderUse{sec:mellin}{sec:question}{e}
+\ReaderUse{sec:mellin}{sec:group}{O}
+\ReaderUse{sec:mellin}{sec:top}{\pi}
+\ReaderSymbol{sec:mellin}{q_i}
+  {Scaled squared mass}{Coordinate}
+  {The ratio $m_i^2/s$. All $n$ variables are independent in this section.}
+  {}
+  {sec:mellin}
+\ReaderAlias{sec:mellin}{q_i}{q_j}
+\ReaderSymbol{sec:mellin}{q}
+  {Vector of scaled squared masses}{Vector with $n$ entries}
+  {The point $(q_1,\ldots,q_n)$. In a bound for one variable it stands for a single $q_i$.}
+  {}
+  {sec:mellin}
+\ReaderSymbol{sec:mellin}{\phi_q}
+  {Torus function}{Function of $x$}
+  {The product $(\sum x_i)(\sum q_i/x_i)$. The fibre is $\phi_q=1$.}
+  {}
+  {sec:mellin}
+\ReaderSymbol{sec:mellin}{x_i}
+  {Inverted projective coordinate}{Coordinate on the torus}
+  {The coordinate of edge $i$ after inversion, normalized by $x_n=1$ for the residue.}
+  {}
+  {sec:mellin}
+\ReaderAlias{sec:mellin}{x_i}{x_n}
+\ReaderSymbol{sec:mellin}{x}
+  {Point of the torus}{Vector with $n$ entries}
+  {The point with coordinates $x_i$.}
+  {}
+  {sec:mellin}
+\ReaderSymbol{sec:mellin}{P}
+  {Positive period}{Function of $q$}
+  {The real period of the positive sphere, with positive orientation.}
+  {}
+  {sec:mellin}
+\ReaderSymbol{sec:mellin}{\Gamma}
+  {Gamma function}{Meromorphic function}
+  {Euler's gamma function.}
+  {}
+  {eq:mellin}
+\ReaderSymbol{sec:mellin}{z_i}
+  {Formal log variable}{Element of $\mathcal A$ with $z_i^2=0$}
+  {Records the first power of $\log q_i$.}
+  {}
+  {sec:series}
+\ReaderAlias{sec:mellin}{z_i}{z_1}
+\ReaderAlias{sec:mellin}{z_i}{z_n}
+\ReaderSymbol{sec:mellin}{z}
+  {Vector of formal variables}{Vector with $n$ entries}
+  {The tuple $(z_1,\ldots,z_n)$.}
+  {}
+  {sec:series}
+\ReaderSymbol{sec:mellin}{Z}
+  {Sum of the variables}{Element of $\mathcal A$}
+  {The sum $\sum z_i$.}
+  {}
+  {sec:cut}
+\ReaderSymbol{sec:mellin}{\topc}
+  {Top coefficient}{Linear functional on $\mathcal A$}
+  {Takes the coefficient of $z_1\cdots z_n$.}
+  {}
+  {sec:series}
+\ReaderSymbol{sec:mellin}{\mathcal A}
+  {Truncated polynomial ring}{Commutative algebra}
+  {$\C[z_1,\ldots,z_n]/(z_i^2)$, with the relation for every $i$.}
+  {}
+  {sec:series}
+\ReaderSymbol{sec:mellin}{C(z)}
+  {Coefficient factor}{Element of $\mathcal A$}
+  {The quotient of gamma factors, times $Z^2$, that selects $P$ from the series.}
+  {}
+  {eq:cz}
+\ReaderSymbol{sec:mellin}{Y}
+  {Logarithmic series}{Series with values in $\mathcal A$}
+  {$Y(q,z)$ is the series in (11). Its coefficients solve (9).}
+  {}
+  {eq:yq}
+\ReaderSymbol{sec:mellin}{r}
+  {Summation index}{Vector in $\mathbb N^n$}
+  {The vector of exponents of $q$, with sum $|r|$.}
+  {}
+  {eq:yq}
+\ReaderSymbol{sec:mellin}{r_i}
+  {Entry of the summation index}{Nonnegative integer}
+  {The exponent of $q_i$.}
+  {}
+  {eq:yq}
+\ReaderSymbol{sec:mellin}{\mathbb N}
+  {Natural numbers}{Set of integers}
+  {The nonnegative integers, zero included.}
+  {}
+  {sec:series}
+\ReaderSymbol{sec:mellin}{\theta_i}
+  {Euler operator}{Differential operator}
+  {$q_i\partial_{q_i}$.}
+  {}
+  {sec:cut}
+\ReaderAlias{sec:mellin}{\theta_i}{\theta_j}
+\ReaderSymbol{sec:mellin}{\theta}
+  {Total Euler operator}{Differential operator}
+  {The sum $\sum\theta_i$.}
+  {}
+  {sec:cut}
+
+% --- sec:cut ---
+\ReaderSymbol{sec:cut}{\Re}
+  {Real part}{Real number}
+  {The real part of a complex number.}
+  {}
+  {sec:cut}
+\ReaderSymbol{sec:cut}{\delta_0}
+  {Dirac distribution}{Distribution}
+  {The point mass at zero.}
+  {}
+  {eq:dirac}
+\ReaderSymbol{sec:cut}{r}
+  {Common scale}{Positive real number}
+  {The sum $\sum x_i$, split off from the integral.}
+  {}
+  {sec:cut}
+\ReaderSymbol{sec:cut}{r_i}
+  {Test exponent}{Nonnegative integer}
+  {The exponent of $q_i$ in a test monomial.}
+  {}
+  {sec:cut}
+\ReaderSymbol{sec:cut}{y_i}
+  {Second simplex variable}{Positive real number}
+  {The factor with $q_i=x_iy_i$.}
+  {}
+  {sec:cut}
+\ReaderSymbol{sec:cut}{\mathcal M}
+  {Mellin transform}{Function of $z$}
+  {The integral of $P$ against $\prod q_i^{z_i}$.}
+  {}
+  {eq:mellin}
+\ReaderSymbol{sec:cut}{z_i}
+  {Mellin variable}{Complex number with positive real part}
+  {The exponent of $q_i$ in the Mellin transform.}
+  {}
+  {eq:mellin}
+\ReaderSymbol{sec:cut}{z}
+  {Vector of Mellin variables}{Complex vector}
+  {The tuple $(z_1,\ldots,z_n)$.}
+  {}
+  {eq:mellin}
+\ReaderSymbol{sec:cut}{Z}
+  {Sum of the Mellin variables}{Complex number}
+  {The sum $\sum z_i$.}
+  {}
+  {sec:cut}
+\ReaderSymbol{sec:cut}{e_i}
+  {Unit vector}{Vector with $n$ entries}
+  {The vector with entry one in place $i$ and zero elsewhere.}
+  {}
+  {sec:cut}
+
+% --- proof-lem:branch ---
+\ReaderSymbol{proof-lem:branch}{k}
+  {Level}{Nonnegative integer}
+  {The sum $|r|$ of the summation index.}
+  {}
+  {proof-lem:branch}
+\ReaderSymbol{proof-lem:branch}{C_*}
+  {Unknown coefficient factor}{Constant element of $\mathcal A$}
+  {The factor with $P=\topc C_*(z)Y(q,z)$. The proof shows that it is $C(z)$.}
+  {}
+  {proof-lem:branch}
+
+% --- passage:jets ---
+\ReaderSymbol{passage:jets}{v_i}
+  {Direction of the path}{Positive real number}
+  {The rate at which $-\log q_i$ grows along the path.}
+  {}
+  {passage:jets}
+\ReaderSymbol{passage:jets}{R}
+  {Path parameter}{Real number tending to infinity}
+  {The path is $q_i=\exp(-v_iR)$.}
+  {}
+  {passage:jets}
+\ReaderSymbol{passage:jets}{k}
+  {Total order}{Integer}
+  {The order of the Euler derivatives in one step of the induction.}
+  {}
+  {passage:jets}
+\ReaderSymbol{passage:jets}{a}
+  {Multi-index}{Vector of nonnegative integers}
+  {The orders of an Euler derivative in the separate variables.}
+  {}
+  {passage:jets}
+\ReaderSymbol{passage:jets}{a_i}
+  {Entry of the multi-index}{Nonnegative integer}
+  {The order of the derivative in variable $i$.}
+  {}
+  {passage:jets}
+\ReaderAlias{passage:jets}{a_i}{a_j}
+\ReaderSymbol{passage:jets}{j}
+  {Variable index}{Integer $1\le j\le n$}
+  {Runs over the variables in a product of Euler operators.}
+  {}
+  {passage:jets}
+
+% --- passage:extraction ---
+\ReaderSymbol{passage:extraction}{S}
+  {Chosen set of variables}{Subset of $\{1,\ldots,n\}$}
+  {The variables whose logarithm appears in the coefficient sought.}
+  {}
+  {passage:extraction}
+\ReaderSymbol{passage:extraction}{c_S}
+  {Logarithmic coefficient}{Complex number}
+  {The coefficient of $\prod_{i\in S}(-\log q_i)$ in the constant term of the series.}
+  {}
+  {passage:extraction}
+\ReaderSymbol{passage:extraction}{d_i}
+  {Pole order}{One or two}
+  {Two for $i\in S$ and one otherwise.}
+  {}
+  {passage:extraction}
+\ReaderSymbol{passage:extraction}{K}
+  {Number of cancelled moments}{Integer larger than $2n$}
+  {Fixes how many powers the weights cancel.}
+  {}
+  {passage:extraction}
+\ReaderSymbol{passage:extraction}{a_{ij}}
+  {Extraction weight}{Number}
+  {Solves the linear system that keeps only the power $-d_i$.}
+  {}
+  {passage:extraction}
+\ReaderSymbol{passage:extraction}{j}
+  {Summation index}{Integer}
+  {Runs from $1$ to $K+3$ in the weights, and over the variables in the final product.}
+  {}
+  {passage:extraction}
+\ReaderSymbol{passage:extraction}{b}
+  {Power}{Integer $-2\le b\le K$}
+  {The exponent tested by the weights.}
+  {}
+  {passage:extraction}
+\ReaderSymbol{passage:extraction}{\epsilon}
+  {Small scale}{Small positive real number}
+  {The Mellin variables are tested at the multiples $j\epsilon$.}
+  {}
+  {passage:extraction}
+\ReaderSymbol{passage:extraction}{\psi_i}
+  {Test function}{Function on $(0,1]$}
+  {The combination $\sum_ja_{ij}q_i^{j\epsilon}$.}
+  {}
+  {passage:extraction}
+\ReaderSymbol{passage:extraction}{C}
+  {Bound}{Constant}
+  {A constant in an estimate, not the element $C(z)$.}
+  {}
+  {passage:extraction}
+\ReaderSymbol{passage:extraction}{z_i}
+  {Laurent variable}{Complex or formal variable}
+  {The Mellin variable of (8) in the Laurent coefficient, and the formal variable of the same name in $C(z)$.}
+  {}
+  {passage:extraction}
+
+% --- sec:branches ---
+\ReaderSymbol{sec:branches}{\partial_u}
+  {Derivative along the ray}{Differential operator}
+  {The derivative with respect to $u$.}
+  {}
+  {sec:branches}
+\ReaderUse{sec:branches}{sec:question}{h}
+\ReaderUse{sec:branches}{sec:question}{\Z}
+\ReaderUse{sec:branches}{sec:results}{\chi}
+\ReaderUse{sec:branches}{sec:results}{s_*}
+\ReaderSymbol{sec:branches}{P_b}
+  {Continued branch}{Function of $q$}
+  {The branch of $P$ after adding $2\pi\ii b_i$ to each $\log q_i$.}
+  {}
+  {sec:branches}
+\ReaderSymbol{sec:branches}{b}
+  {Branch vector}{Vector in $\Z^n$}
+  {The numbers of turns of the separate variables.}
+  {}
+  {sec:branches}
+\ReaderSymbol{sec:branches}{b_i}
+  {Entry of the branch vector}{Integer}
+  {The number of turns of $q_i$.}
+  {}
+  {sec:branches}
+\ReaderSymbol{sec:branches}{p_i}
+  {Mass fraction}{Positive real number}
+  {The fractions have sum one, and $q_i=p_i^2u$.}
+  {}
+  {sec:branches}
+\ReaderAlias{sec:branches}{p_i}{p_1}
+\ReaderAlias{sec:branches}{p_i}{p_{n-1}}
+\ReaderSymbol{sec:branches}{p}
+  {Vector of mass fractions}{Vector with $n$ entries}
+  {The vector with entries $p_i$.}
+  {}
+  {sec:branches}
+\ReaderSymbol{sec:branches}{u}
+  {Ray parameter}{Real number in $(0,1)$}
+  {The ratio $s_*/s$. It tends to one at the first threshold.}
+  {}
+  {sec:branches}
+\ReaderSymbol{sec:branches}{W_k}
+  {Squared multinomial sum}{Positive real number}
+  {The sum of $\binom kr^2\prod_ip_i^{2r_i}$ over $|r|=k$.}
+  {}
+  {sec:branches}
+\ReaderSymbol{sec:branches}{k}
+  {Level}{Nonnegative integer}
+  {The sum $|r|$ of the summation index.}
+  {}
+  {sec:branches}
+\ReaderSymbol{sec:branches}{D_u}
+  {Euler operator on the ray}{Differential operator}
+  {$u\partial_u$.}
+  {}
+  {sec:branches}
+\ReaderAlias{sec:branches}{D_u}{D_u^j}
+\ReaderSymbol{sec:branches}{j}
+  {Number of derivatives}{Nonnegative integer}
+  {The integer part of $(n-1)/2$.}
+  {}
+  {sec:branches}
+
+% --- proof-prop:functional ---
+\ReaderSymbol{proof-prop:functional}{\theta_i}
+  {Edge angle}{Real coordinate}
+  {An angle of the Haar integral for $W_k$, normalized by $\theta_n=0$.}
+  {}
+  {proof-prop:functional}
+\ReaderAlias{proof-prop:functional}{\theta_i}{\theta_n}
+\ReaderSymbol{proof-prop:functional}{p'}
+  {Shortened weight vector}{Column vector with $n-1$ entries}
+  {The column $(p_1,\ldots,p_{n-1})^t$.}
+  {}
+  {proof-prop:functional}
+\ReaderSymbol{proof-prop:functional}{t}
+  {Transpose}{Superscript}
+  {Marks the transpose of a column.}
+  {}
+  {proof-prop:functional}
+\ReaderSymbol{proof-prop:functional}{x}
+  {Integration variable}{Positive real number}
+  {The variable of the integral that gives the denominator estimate.}
+  {}
+  {proof-prop:functional}
+
+% --- Section 6: An integral presentation for the sphere translates ---
+\ReaderUse{sec:ring}{sec:question}{n}
+\ReaderUse{sec:ring}{sec:question}{h}
+\ReaderUse{sec:ring}{sec:question}{j}
+\ReaderUse{sec:ring}{sec:question}{i}
+\ReaderUse{sec:ring}{sec:question}{s}
+\ReaderUse{sec:ring}{sec:question}{m_i}
+\ReaderUse{sec:ring}{sec:question}{n_j}
+\ReaderUse{sec:ring}{sec:question}{T}
+\ReaderUse{sec:ring}{sec:question}{d}
+\ReaderUse{sec:ring}{sec:question}{\Lambda}
+\ReaderUse{sec:ring}{sec:question}{\Lat}
+\ReaderUse{sec:ring}{sec:question}{\Q}
+\ReaderUse{sec:ring}{sec:question}{\Z}
+\ReaderUse{sec:ring}{sec:results}{\delta}
+\ReaderUse{sec:ring}{sec:results}{\gamma}
+\ReaderUse{sec:ring}{sec:results}{V_j}
+\ReaderAlias{sec:ring}{V_j}{V_i}
+\ReaderUse{sec:ring}{sec:results}{\chi}
+\ReaderUse{sec:ring}{sec:results}{\sigma}
+\ReaderUse{sec:ring}{sec:results}{\bar a}
+\ReaderUse{sec:ring}{th:pair}{\delta_a}
+\ReaderAlias{sec:ring}{\delta_a}{\delta_{b-a}}
+\ReaderUse{sec:ring}{th:pair}{\bar b}
+\ReaderUse{sec:ring}{th:all}{U}
+\ReaderUse{sec:ring}{th:all}{I}
+\ReaderUse{sec:ring}{sec:mellin}{e}
+
+% --- sec:rays ---
+\ReaderSymbol{sec:rays}{q_i}
+  {Grouped coordinate}{Nonzero complex number}
+  {The scaled squared mass of edge $i$, equal on the edges of one group.}
+  {}
+  {sec:rays}
+\ReaderSymbol{sec:rays}{a}
+  {First boundary factor}{Relative coordinate}
+  {A local equation of one of the two factors at a common zero.}
+  {}
+  {sec:rays}
+\ReaderSymbol{sec:rays}{b}
+  {Second boundary factor}{Relative coordinate}
+  {A local equation of the other factor at a common zero.}
+  {}
+  {sec:rays}
+\ReaderSymbol{sec:rays}{z_1}
+  {Relative coordinate}{Local coordinate}
+  {One of the coordinates in the local equation $ab=z_1\cdots z_k$.}
+  {}
+  {sec:rays}
+\ReaderAlias{sec:rays}{z_1}{z_k}
+\ReaderSymbol{sec:rays}{w}
+  {Coordinate of the last chart}{Relative coordinate}
+  {The blowup coordinate in the final equation $wb=1$.}
+  {}
+  {sec:rays}
+
+% --- sec:calibration ---
+\ReaderSymbol{sec:calibration}{P_{\bar a}}
+  {Period of a translate}{Function of $q$}
+  {The branch of Section 5 with branch vector $\bar a$. It is the period of $\delta_a$.}
+  {}
+  {sec:calibration}
+\ReaderSymbol{sec:calibration}{\sL}
+  {Threshold functional}{Linear functional}
+  {The limit of Proposition 5.2, as a functional on the span of the translates.}
+  {}
+  {sec:calibration}
+\ReaderSymbol{sec:calibration}{x}
+  {Class orthogonal to the sphere}{Class in the span of the translates}
+  {A class with $(\delta,x)=0$.}
+  {}
+  {sec:calibration}
+\ReaderSymbol{sec:calibration}{x_*}
+  {Calibration class}{Class in $\Lat$}
+  {$(U-I)^h\delta$, used to fix the constant.}
+  {}
+  {sec:calibration}
+\ReaderUse{sec:calibration}{sec:branches}{D_u}
+\ReaderUse{sec:calibration}{sec:branches}{j}
+\ReaderSymbol{sec:calibration}{k}
+  {Diagonal winding}{Integer}
+  {The common number of turns of all edges.}
+  {}
+  {sec:calibration}
+\ReaderUse{sec:calibration}{sec:top}{\pi}
+
+% --- passage:bundles ---
+\ReaderSymbol{passage:bundles}{Z}
+  {Intersection of two divisors}{Smooth projective variety}
+  {A smooth intersection of two divisors of multidegree $\one$ in $(\PP^1)^n$.}
+  {}
+  {passage:bundles}
+\ReaderSymbol{passage:bundles}{\PP}
+  {Projective line}{Complex variety}
+  {$\PP^1$ is the complex projective line, one for each edge.}
+  {}
+  {passage:bundles}
+\ReaderSymbol{passage:bundles}{\chi}
+  {Euler characteristic and intersection polynomial}{Integer}
+  {With a space and a sheaf as arguments it is the Euler characteristic. With one vector as argument it is the polynomial (3).}
+  {}
+  {passage:bundles}
+\ReaderSymbol{passage:bundles}{\mathcal O}
+  {Line bundle on the projective line}{Line bundle}
+  {$\mathcal O(k)$ has degree $k$.}
+  {}
+  {passage:bundles}
+\ReaderSymbol{passage:bundles}{\mathcal O_Z}
+  {Line bundle on the intersection}{Line bundle}
+  {$\mathcal O_Z(c)$ is the restriction to $Z$ of the line bundle of multidegree $c$.}
+  {}
+  {passage:bundles}
+\ReaderSymbol{passage:bundles}{c}
+  {Multidegree}{Vector in $\Z^n$}
+  {The degrees of a line bundle on the factors.}
+  {}
+  {passage:bundles}
+\ReaderSymbol{passage:bundles}{k}
+  {Degree}{Integer}
+  {The degree of a line bundle on $\PP^1$.}
+  {}
+  {passage:bundles}
+\ReaderSymbol{passage:bundles}{K}
+  {Letter in the name of a group}{Name}
+  {The numerical $K$-group is built from classes of vector bundles.}
+  {}
+  {passage:bundles}
+
+% --- sec:lattice ---
+\ReaderSymbol{sec:lattice}{z_i}
+  {Square zero variable}{Element with $z_i^2=0$}
+  {One variable for each edge.}
+  {}
+  {sec:lattice}
+\ReaderAlias{sec:lattice}{z_i}{z_1}
+\ReaderAlias{sec:lattice}{z_i}{z_n}
+\ReaderSymbol{sec:lattice}{\topc}
+  {Top coefficient}{Linear functional}
+  {Takes the coefficient of $z_1\cdots z_n$.}
+  {}
+  {sec:lattice}
+\ReaderSymbol{sec:lattice}{Y_j}
+  {Group sum}{Element of $A$}
+  {The sum of the $z_i$ in group $j$.}
+  {}
+  {sec:lattice}
+\ReaderSymbol{sec:lattice}{Y}
+  {Total sum}{Element of $A$}
+  {The sum $\sum_jY_j$.}
+  {}
+  {sec:lattice}
+\ReaderSymbol{sec:lattice}{k_j}
+  {Exponent}{Integer $0\le k_j\le n_j$}
+  {The exponent of $Y_j$ in a basis monomial.}
+  {}
+  {sec:lattice}
+\ReaderSymbol{sec:lattice}{A}
+  {Algebra of group sums}{Rational algebra}
+  {The subalgebra generated by the $Y_j$.}
+  {}
+  {sec:lattice}
+\ReaderSymbol{sec:lattice}{R}
+  {Laurent ring}{Commutative ring}
+  {$\Z[t_1^{\pm1},\ldots,t_l^{\pm1}]$, one variable for each group.}
+  {}
+  {sec:lattice}
+\ReaderSymbol{sec:lattice}{t_j}
+  {Winding variable}{Unit in $R$ and $R_0$}
+  {It maps to $e^{Y_j}$ in $A$, and to $1+u_j$ in $R_0$.}
+  {}
+  {sec:lattice}
+\ReaderAlias{sec:lattice}{t_j}{t_1}
+\ReaderAlias{sec:lattice}{t_j}{t_l}
+\ReaderAlias{sec:lattice}{t_j}{t_i}
+\ReaderSymbol{sec:lattice}{b_j}
+  {Entry of a winding vector}{Integer}
+  {The number of turns of group $j$.}
+  {}
+  {sec:lattice}
+\ReaderSymbol{sec:lattice}{f}
+  {Laurent polynomial}{Element of $R$}
+  {It acts on $\delta$ through the winding operators.}
+  {}
+  {sec:lattice}
+\ReaderSymbol{sec:lattice}{V}
+  {Tuple of winding operators}{Commuting operators}
+  {$f(V)$ puts $V_j$ in place of $t_j$.}
+  {}
+  {sec:lattice}
+\ReaderSymbol{sec:lattice}{\Ann_A}
+  {Annihilator in A}{Ideal}
+  {The elements of $A$ whose product with the given element is zero.}
+  {}
+  {sec:lattice}
+\ReaderSymbol{sec:lattice}{R_0}
+  {Truncated integral ring}{Commutative ring}
+  {$\Z[u_1,\ldots,u_l]/(u_j^{n_j+1})$.}
+  {}
+  {sec:lattice}
+\ReaderSymbol{sec:lattice}{u_j}
+  {Nilpotent variable}{Element of $R_0$}
+  {The element $t_j-1$, with $u_j^{n_j+1}=0$.}
+  {}
+  {sec:lattice}
+\ReaderAlias{sec:lattice}{u_j}{u_1}
+\ReaderAlias{sec:lattice}{u_j}{u_l}
+\ReaderSymbol{sec:lattice}{v_j}
+  {Triangular variable}{Element of $R_0$}
+  {$(t_j-1)\prod_{i<j}t_i$.}
+  {}
+  {sec:lattice}
+\ReaderAlias{sec:lattice}{v_j}{v_i}
+\ReaderSymbol{sec:lattice}{v}
+  {Diagonal difference}{Element of $R_0$}
+  {The sum $\sum_jv_j=\prod_jt_j-1$. It acts as $U-I$.}
+  {}
+  {sec:lattice}
+\ReaderSymbol{sec:lattice}{\Ann_{R_0}}
+  {Annihilator in the integral ring}{Ideal of $R_0$}
+  {The elements of $R_0$ whose product with the given element is zero.}
+  {}
+  {sec:lattice}
+\ReaderSymbol{sec:lattice}{i}
+  {Second group index}{Integer}
+  {Runs over the groups before $j$. In $z_i$ it labels an edge.}
+  {}
+  {sec:lattice}
+\ReaderUse{sec:lattice}{th:pair}{\orb}
+
+% --- sec:grading ---
+\ReaderUse{sec:grading}{sec:lattice}{v}
+\ReaderUse{sec:grading}{sec:lattice}{R_0}
+\ReaderUse{sec:grading}{sec:system}{B_i}
+\ReaderAlias{sec:grading}{B_i}{B_k}
+\ReaderAlias{sec:grading}{B_i}{B_{k-1}}
+\ReaderAlias{sec:grading}{B_i}{B_{-1}}
+\ReaderAlias{sec:grading}{B_i}{B_{\min(j,h-j)}}
+\ReaderSymbol{sec:grading}{k}
+  {Chain index}{Integer $0\le k\le\lfloor n/2\rfloor$}
+  {The chains of index $k$ have length $n+1-2k$ under multiplication by $v$.}
+  {}
+  {sec:grading}
+\ReaderSymbol{sec:grading}{j}
+  {Hodge index}{Integer $0\le j\le h$}
+  {The first index of the Hodge type $(j,h-j)$.}
+  {}
+  {th:all}
+
+% --- passage:torus-line ---
+
+% --- Section 7: Which windings can be used at fixed masses? ---
+\ReaderUse{sec:transfer}{sec:question}{n}
+\ReaderUse{sec:transfer}{sec:question}{n_j}
+\ReaderUse{sec:transfer}{sec:question}{T}
+\ReaderUse{sec:transfer}{sec:question}{\Lat}
+\ReaderUse{sec:transfer}{sec:question}{\Gamma}
+\ReaderUse{sec:transfer}{sec:question}{\C}
+\ReaderUse{sec:transfer}{sec:question}{s}
+\ReaderUse{sec:transfer}{sec:results}{s_*}
+\ReaderSymbol{sec:transfer}{j}
+  {Index of a mass value}{Integer $1\le j\le l$}
+  {Runs over the distinct masses.}
+  {}
+  {sec:transfer}
+\ReaderSymbol{sec:transfer}{a_j}
+  {Mass value}{Positive real number}
+  {The $j$th distinct mass, carried by $n_j$ edges.}
+  {}
+  {sec:transfer}
+\ReaderSymbol{sec:transfer}{b_j}
+  {Relation coefficient}{Integer with $|b_j|\le n_j$}
+  {A coefficient in an integral relation between the masses.}
+  {}
+  {eq:rel}
+\ReaderSymbol{sec:transfer}{I}
+  {Part}{Set of indices}
+  {A part of the partition of the distinct masses.}
+  {}
+  {sec:transfer}
+\ReaderSymbol{sec:transfer}{N_I}
+  {Size of a part}{Positive integer}
+  {The number of edges whose mass lies in the part $I$.}
+  {}
+  {sec:transfer}
+
+% --- lem:fibre ---
+\ReaderSymbol{lem:fibre}{c}
+  {Winding vector}{Integer vector}
+  {A winding that is constant on each part.}
+  {}
+  {lem:fibre}
+\ReaderSymbol{lem:fibre}{\delta_c}
+  {Translate of the sphere}{Class in $\Lat$}
+  {The image of $\delta$ under the winding $c$.}
+  {}
+  {lem:fibre}
+
+% --- proof-lem:fibre ---
+\ReaderUse{proof-lem:fibre}{lem:fibre}{c}
+\ReaderSymbol{proof-lem:fibre}{s_0}
+  {Base momentum}{Real number larger than $s_*$}
+  {A large fixed value of $s$, used as a section of the family.}
+  {}
+  {proof-lem:fibre}
+\ReaderSymbol{proof-lem:fibre}{z_I}
+  {Scale of a part}{Nonzero complex number}
+  {Multiplies the squared masses of the part $I$.}
+  {}
+  {proof-lem:fibre}
+
+% --- Section 8: The saturation index in odd middle dimension ---
+\ReaderUse{sec:index}{sec:question}{n}
+\ReaderUse{sec:index}{sec:question}{h}
+\ReaderUse{sec:index}{sec:question}{T}
+\ReaderUse{sec:index}{sec:question}{\Lambda}
+\ReaderUse{sec:index}{sec:question}{\Lat}
+\ReaderUse{sec:index}{sec:mellin}{e}
+
+% --- sec:complement ---
+\ReaderSymbol{sec:complement}{s_0}
+  {Common base momentum}{Positive real number}
+  {A value of $s$ above every threshold along the path of mass lists.}
+  {}
+  {sec:complement}
+
+% --- sec:diagonal ---
+\ReaderUse{sec:diagonal}{th:pair}{\orb}
+\ReaderSymbol{sec:diagonal}{i}
+  {Edge or factor index}{Integer}
+  {Labels an edge in $u_i$, $z_i$ and $t_i$, and a factor in the product for $A_k$.}
+  {}
+  {sec:diagonal}
+\ReaderSymbol{sec:diagonal}{u_i}
+  {Square zero variable}{Element of $R_0$}
+  {$t_i-1$, with square zero because the masses are distinct.}
+  {}
+  {sec:diagonal}
+\ReaderSymbol{sec:diagonal}{z_i}
+  {Formal log variable}{Element with $z_i^2=0$}
+  {The variable of the coefficient pairing. Here $e^{z_i}-1=z_i$.}
+  {}
+  {sec:diagonal}
+\ReaderSymbol{sec:diagonal}{t}
+  {Product of the winding variables}{Unit in $R_0$}
+  {The product $\prod t_i$.}
+  {}
+  {sec:diagonal}
+\ReaderSymbol{sec:diagonal}{t_i}
+  {Winding variable}{Unit in $R_0$}
+  {$1+u_i$, for the turn of mass $i$.}
+  {}
+  {sec:lattice}
+\ReaderUse{sec:diagonal}{sec:lattice}{R_0}
+\ReaderUse{sec:diagonal}{sec:lattice}{v}
+\ReaderSymbol{sec:diagonal}{f}
+  {First argument of the pairing}{Element of $R_0$}
+  {It enters the pairing after the inversion $\iota$.}
+  {}
+  {sec:diagonal}
+\ReaderSymbol{sec:diagonal}{g}
+  {Second argument of the pairing}{Element of $R_0$}
+  {It multiplies the last factor of the pairing.}
+  {}
+  {sec:diagonal}
+\ReaderSymbol{sec:diagonal}{\iota}
+  {Inversion}{Ring automorphism of $R_0$}
+  {Sends each $t_i$ to $t_i^{-1}$.}
+  {}
+  {sec:diagonal}
+\ReaderSymbol{sec:diagonal}{k}
+  {Degree}{Integer $0\le k\le h$}
+  {The size of the subsets that label the rows of a block.}
+  {}
+  {sec:diagonal}
+\ReaderSymbol{sec:diagonal}{A_k}
+  {Diagonal product of a block}{Positive integer}
+  {The product of the nonzero diagonal entries for multiplication by $v^2$ in degree $k$.}
+  {}
+  {sec:diagonal}
+\ReaderAlias{sec:diagonal}{A_k}{A_{\min(k,h-k)}}
+
+% --- Section 9: Three transvections in the symplectic case ---
+\ReaderUse{sec:three}{sec:question}{n}
+\ReaderUse{sec:three}{sec:question}{h}
+\ReaderUse{sec:three}{sec:question}{\Lat}
+\ReaderUse{sec:three}{sec:question}{\Gamma}
+\ReaderUse{sec:three}{sec:question}{\Q}
+\ReaderUse{sec:three}{sec:question}{\Z}
+\ReaderUse{sec:three}{sec:results}{\delta}
+\ReaderUse{sec:three}{sec:results}{\chi}
+\ReaderUse{sec:three}{th:pair}{\delta_a}
+\ReaderUse{sec:three}{th:all}{U}
+\ReaderUse{sec:three}{th:all}{I}
+\ReaderUse{sec:three}{sec:group}{\epsilon}
+\ReaderSymbol{sec:three}{L}
+  {Lattice of the criterion}{Free integral lattice}
+  {A lattice with a nondegenerate alternating integral pairing.}
+  {}
+  {sec:three}
+\ReaderSymbol{sec:three}{C_i}
+  {Transvection}{Element of the group}
+  {One of the three transvections in the criterion.}
+  {}
+  {sec:three}
+\ReaderSymbol{sec:three}{w_i}
+  {Image generator}{Vector in $L$}
+  {It generates the image $(C_i-I)L$.}
+  {}
+  {sec:three}
+\ReaderSymbol{sec:three}{W}
+  {Span of the three generators}{Rational vector space}
+  {In the criterion $\sum\Q w_i$. In the application $P+\Q w$.}
+  {}
+  {sec:three}
+\ReaderSymbol{sec:three}{a}
+  {Winding vector}{Vector of signs}
+  {It assigns a sign to each part of the partition and uses both signs.}
+  {}
+  {sec:three}
+\ReaderSymbol{sec:three}{u}
+  {First sphere}{Class in $\Lat$}
+  {The sphere $\delta$.}
+  {}
+  {sec:three}
+\ReaderSymbol{sec:three}{v}
+  {Second sphere}{Class in $\Lat$}
+  {The translate $\delta_a$, with $|(u,v)|=2$.}
+  {}
+  {sec:three}
+\ReaderSymbol{sec:three}{P}
+  {Plane of the two spheres}{Rational plane}
+  {The span of $u$ and $v$.}
+  {}
+  {sec:three}
+\ReaderSymbol{sec:three}{t}
+  {Transpose}{Superscript}
+  {Marks the transpose of a row.}
+  {}
+  {sec:three}
+\ReaderSymbol{sec:three}{k}
+  {Diagonal winding}{Integer}
+  {The number of common turns in $w=U^k\delta$.}
+  {}
+  {sec:three}
+\ReaderSymbol{sec:three}{w}
+  {Third sphere}{Class in $\Lat$}
+  {The translate $U^k\delta$, outside $P$ and with $(u,w)\ne0$.}
+  {}
+  {sec:three}
+\ReaderSymbol{sec:three}{C_w}
+  {Third transvection}{Element of $\Gamma$}
+  {The transvection in $w$.}
+  {}
+  {sec:three}
+\ReaderSymbol{sec:three}{w_0}
+  {Component in the plane}{Nonzero vector in $P$}
+  {The projection of $w$ to $P$.}
+  {}
+  {sec:three}
+\ReaderSymbol{sec:three}{r}
+  {Radical vector}{Nonzero vector in $P^\perp$}
+  {The component $w-w_0$. It spans the radical of $W$.}
+  {}
+  {sec:three}
+\ReaderSymbol{sec:three}{A}
+  {Word in two transvections}{Element of $\Gamma$}
+  {It agrees with $C_w^4$ on the quotient of $W$ by its radical.}
+  {}
+  {sec:three}
+\ReaderSymbol{sec:three}{x}
+  {Vector of the plane}{Vector in $P$}
+  {The argument in the formula for $A^{-1}C_w^4$.}
+  {}
+  {sec:three}
+
+% --- Section 10: Five reflections in the orthogonal case ---
+\ReaderUse{sec:reflections}{th:all}{I}
+\ReaderUse{sec:reflections}{sec:question}{n}
+\ReaderUse{sec:reflections}{sec:question}{\Lat}
+\ReaderUse{sec:reflections}{sec:question}{\Gamma}
+\ReaderUse{sec:reflections}{sec:question}{\Q}
+\ReaderUse{sec:reflections}{sec:question}{\Z}
+\ReaderUse{sec:reflections}{sec:results}{\sigma}
+\ReaderUse{sec:reflections}{th:pair}{\delta_a}
+\ReaderSymbol{sec:reflections}{B}
+  {Signed pairing}{Symmetric bilinear form}
+  {The intersection form times $\sigma$, so that every $\delta_a$ has square two.}
+  {}
+  {sec:reflections}
+\ReaderSymbol{sec:reflections}{R_z}
+  {Reflection}{Isometry}
+  {$R_zy=y-B(y,z)z$ for a vector $z$ of square two.}
+  {}
+  {sec:reflections}
+\ReaderAlias{sec:reflections}{R_z}{R_v}
+\ReaderAlias{sec:reflections}{R_z}{R_{v'}}
+\ReaderSymbol{sec:reflections}{y}
+  {Vector acted on}{Vector}
+  {The argument of a reflection or of a unipotent element.}
+  {}
+  {sec:reflections}
+\ReaderSymbol{sec:reflections}{z}
+  {Vector of square two}{Vector}
+  {The vector of the reflection $R_z$.}
+  {}
+  {sec:reflections}
+\ReaderSymbol{sec:reflections}{W}
+  {Quadratic subspace}{Nondegenerate rational subspace}
+  {The space on which an arithmetic subgroup is built.}
+  {}
+  {sec:radicals}
+\ReaderSymbol{sec:reflections}{r}
+  {Isotropic vector}{Nonzero vector in $W$}
+  {Its line has the unipotent radical written in (14).}
+  {}
+  {sec:radicals}
+\ReaderSymbol{sec:reflections}{E_r}
+  {Unipotent element}{Isometry in $\operatorname{SO}(W)$}
+  {$E_r(x)$ is the element of the unipotent radical with parameter $x$.}
+  {}
+  {eq:rad}
+\ReaderAlias{sec:reflections}{E_r}{E_{r'}}
+\ReaderSymbol{sec:reflections}{x}
+  {Unipotent parameter}{Element of $(r^\perp\cap W)/\Q r$}
+  {The parameter of $E_r(x)$. It is additive under composition.}
+  {}
+  {eq:rad}
+\ReaderSymbol{sec:reflections}{r'}
+  {Isotropic dual}{Rational isotropic vector}
+  {A vector with $B(r,r')=1$.}
+  {}
+  {sec:radicals}
+\ReaderSymbol{sec:reflections}{L_W}
+  {Lattice of the subspace}{Lattice in the indicated subspace}
+  {$L_W=W\cap\Lat$ and $L_{W^\perp}=W^\perp\cap\Lat$.}
+  {}
+  {sec:radicals}
+\ReaderAlias{sec:reflections}{L_W}{L_{W^\perp}}
+
+% --- sec:radicals ---
+\ReaderSymbol{sec:radicals}{G}
+  {Group of the theorem}{Semisimple $\Q$-simple algebraic group}
+  {A subgroup of $\operatorname{SL}_N$ of real rank at least two.}
+  {}
+  {sec:radicals}
+\ReaderSymbol{sec:radicals}{N}
+  {Size of the matrices}{Positive integer}
+  {The dimension of the representation of $G$.}
+  {}
+  {sec:radicals}
+
+% --- proof-lem:enlarge ---
+\ReaderSymbol{proof-lem:enlarge}{z}
+  {Vector of a new reflection}{Rational vector of square two}
+  {Its projections to $W$ and $W^\perp$ are nonisotropic.}
+  {}
+  {proof-lem:enlarge}
+\ReaderSymbol{proof-lem:enlarge}{W'}
+  {Enlarged subspace}{Nondegenerate rational subspace}
+  {$W+\Q z$, of dimension one higher than $W$.}
+  {}
+  {proof-lem:enlarge}
+\ReaderSymbol{proof-lem:enlarge}{r}
+  {Isotropic vector}{Rational vector in $W\cap z^\perp$}
+  {It spans a line in a totally isotropic plane of $W$ and is fixed by $R_z$.}
+  {}
+  {proof-lem:enlarge}
+\ReaderSymbol{proof-lem:enlarge}{r'}
+  {Isotropic dual}{Isotropic vector in $W$}
+  {A dual of $r$ in $W$.}
+  {}
+  {proof-lem:enlarge}
+\ReaderSymbol{proof-lem:enlarge}{x}
+  {Nonisotropic vector}{Vector in $W$}
+  {It is perpendicular to the plane of $r$ and $r'$.}
+  {}
+  {proof-lem:enlarge}
+\ReaderSymbol{proof-lem:enlarge}{k}
+  {Clearing factor}{Nonzero integer}
+  {Chosen so that $E_{r'}(kx)$ lies in the old subgroup.}
+  {}
+  {proof-lem:enlarge}
+
+% --- sec:five ---
+\ReaderSymbol{sec:five}{\delta_x}
+  {Translate by three windings}{Vector of square two}
+  {The translate whose windings on the three singleton parts are the entries of the index.}
+  {}
+  {sec:five}
+\ReaderAlias{sec:five}{\delta_x}{\delta_y}
+\ReaderAlias{sec:five}{\delta_x}{\delta_0}
+\ReaderAlias{sec:five}{\delta_x}{\delta_{e_1}}
+\ReaderAlias{sec:five}{\delta_x}{\delta_{e_2}}
+\ReaderAlias{sec:five}{\delta_x}{\delta_{\pm2(e_2-e_3)}}
+\ReaderSymbol{sec:five}{x}
+  {First winding}{Vector in $\Z^3$}
+  {The windings of the first translate on the three singleton parts.}
+  {}
+  {sec:five}
+\ReaderSymbol{sec:five}{y}
+  {Second winding}{Vector in $\Z^3$}
+  {The windings of the second translate on the three singleton parts.}
+  {}
+  {sec:five}
+\ReaderSymbol{sec:five}{Q}
+  {Quadratic form of the windings}{Quadratic form in three variables}
+  {$Q(t)=t_1t_2+t_1t_3+t_2t_3$.}
+  {}
+  {sec:five}
+\ReaderSymbol{sec:five}{t}
+  {Winding difference}{Vector with three entries}
+  {The argument $(t_1,t_2,t_3)$ of $Q$.}
+  {}
+  {sec:five}
+\ReaderSymbol{sec:five}{t_1}
+  {Entry of the winding difference}{Number}
+  {An entry of the argument of $Q$.}
+  {}
+  {sec:five}
+\ReaderAlias{sec:five}{t_1}{t_2}
+\ReaderAlias{sec:five}{t_1}{t_3}
+\ReaderSymbol{sec:five}{W}
+  {Span of the five vectors}{Nondegenerate rational space of dimension five}
+  {The span of $v,v',z,w_+,w_-$.}
+  {}
+  {sec:five}
+\ReaderSymbol{sec:five}{v}
+  {First vector}{Vector of square two}
+  {The translate $\delta_0$, the sphere itself.}
+  {}
+  {sec:five}
+\ReaderSymbol{sec:five}{v'}
+  {Second vector}{Vector of square two}
+  {The translate $\delta_{e_1}$.}
+  {}
+  {sec:five}
+\ReaderSymbol{sec:five}{z}
+  {Third vector}{Vector of square two}
+  {The translate $\delta_{e_2}$.}
+  {}
+  {sec:five}
+\ReaderSymbol{sec:five}{w_\pm}
+  {Last two vectors}{Vectors of square two}
+  {The translates by $\pm2(e_2-e_3)$.}
+  {}
+  {sec:five}
+\ReaderAlias{sec:five}{w_\pm}{w_+}
+\ReaderAlias{sec:five}{w_\pm}{w_-}
+\ReaderSymbol{sec:five}{r}
+  {Isotropic difference}{Isotropic vector in $W$}
+  {The difference $v'-v$.}
+  {}
+  {sec:five}
+
+% --- Section 11: Two freely movable singleton masses suffice ---
+\ReaderUse{sec:two}{sec:question}{n}
+\ReaderUse{sec:two}{sec:question}{\Gamma}
+\ReaderUse{sec:two}{sec:question}{\Q}
+\ReaderUse{sec:two}{sec:results}{\sigma}
+\ReaderUse{sec:two}{sec:reflections}{B}
+\ReaderSymbol{sec:two}{a}
+  {Upper left entry}{Integer}
+  {The number $b+1-2^m$, an entry of $P$.}
+  {}
+  {passage:fifth}
+\ReaderSymbol{sec:two}{b}
+  {Lower left entry}{Integer}
+  {The number $(3^m-1)/2$, an entry of $P$.}
+  {}
+  {passage:fifth}
+\ReaderSymbol{sec:two}{c}
+  {Lower right entry}{Integer}
+  {The number $b+1+2^m$, an entry of $P$.}
+  {}
+  {passage:fifth}
+\ReaderSymbol{sec:two}{D}
+  {Negated determinant}{Positive integer}
+  {The number $4^m-3^m+b^2=-\det P$.}
+  {}
+  {passage:fifth}
+\ReaderSymbol{sec:two}{P}
+  {Projection of the fifth vector}{Matrix in $W_0$}
+  {The projection of the fifth vector to $W_0$. With one turn in place of two it is the projection of that translate.}
+  {}
+  {passage:fifth}
+
+% --- proof-th:two ---
+\ReaderSymbol{proof-th:two}{m}
+  {Size of the combined part}{Even integer $n-2$}
+  {The number of edges outside the two singleton parts.}
+  {}
+  {proof-th:two}
+\ReaderSymbol{proof-th:two}{\delta_{x,y,t}}
+  {Translate by three windings}{Vector of square two}
+  {The windings are $x,y$ on the two singleton parts and $t$ on the combined part.}
+  {}
+  {proof-th:two}
+\ReaderAlias{proof-th:two}{\delta_{x,y,t}}{\delta_{x,y,0}}
+\ReaderAlias{proof-th:two}{\delta_{x,y,t}}{\delta_{0,0,2}}
+\ReaderSymbol{proof-th:two}{x}
+  {Winding of the first singleton}{Integer}
+  {For the four vectors it is zero or one.}
+  {}
+  {proof-th:two}
+\ReaderSymbol{proof-th:two}{y}
+  {Winding of the second singleton}{Integer}
+  {For the four vectors it is zero or one.}
+  {}
+  {proof-th:two}
+\ReaderSymbol{proof-th:two}{x'}
+  {First winding of another vector}{Zero or one}
+  {The first winding of the second vector in a pairing.}
+  {}
+  {proof-th:two}
+\ReaderSymbol{proof-th:two}{y'}
+  {Second winding of another vector}{Zero or one}
+  {The second winding of the second vector in a pairing.}
+  {}
+  {proof-th:two}
+\ReaderSymbol{proof-th:two}{t}
+  {Transpose}{Superscript}
+  {Marks the transpose of a row. As the last index of $\delta_{x,y,t}$ it is the winding of the combined part.}
+  {}
+  {passage:fifth}
+\ReaderSymbol{proof-th:two}{W_0}
+  {Span of the four vectors}{Split rational space of dimension four}
+  {Identified with $M_2(\Q)$, where a matrix has square $2\det$.}
+  {}
+  {proof-th:two}
+\ReaderSymbol{proof-th:two}{M_2}
+  {Matrix algebra}{Rational vector space}
+  {$M_2(\Q)$ is the space of rational matrices with two rows and columns.}
+  {}
+  {proof-th:two}
+\ReaderSymbol{proof-th:two}{X}
+  {Matrix of a vector}{Matrix of determinant one}
+  {$X(x,y)=L^yF^x$ represents $\delta_{x,y,0}$. In the action it is any matrix of determinant one.}
+  {}
+  {proof-th:two}
+\ReaderSymbol{proof-th:two}{F}
+  {Upper triangular generator}{Integral matrix of determinant one}
+  {The matrix with rows $(1,2)$ and $(0,1)$.}
+  {}
+  {proof-th:two}
+\ReaderSymbol{proof-th:two}{L}
+  {Lower triangular generator}{Integral matrix of determinant one}
+  {The matrix with rows $(1,0)$ and $(1,1)$.}
+  {}
+  {proof-th:two}
+\ReaderSymbol{proof-th:two}{I}
+  {Identity matrix}{Matrix}
+  {The identity matrix with two rows, which represents $\delta_{0,0,0}$.}
+  {}
+  {proof-th:two}
+\ReaderSymbol{proof-th:two}{H}
+  {Group of the two generators}{Subgroup of $\operatorname{SL}_2(\Z)$}
+  {The group generated by $F$ and $L$.}
+  {}
+  {passage:actions}
+\ReaderSymbol{proof-th:two}{H'}
+  {Commutator subgroup}{Normal subgroup of $H$}
+  {The commutator subgroup of $H$.}
+  {}
+  {passage:actions}
+\ReaderSymbol{proof-th:two}{R_X}
+  {Reflection in a matrix}{Isometry}
+  {The reflection in a matrix or vector of square two.}
+  {}
+  {passage:actions}
+\ReaderAlias{proof-th:two}{R_X}{R_I}
+\ReaderAlias{proof-th:two}{R_X}{R_F}
+\ReaderAlias{proof-th:two}{R_X}{R_L}
+\ReaderAlias{proof-th:two}{R_X}{R_{z_i}}
+\ReaderSymbol{proof-th:two}{z}
+  {Fifth vector}{Vector of square two}
+  {The translate $\delta_{0,0,2}$, with two turns of the combined part.}
+  {}
+  {passage:fifth}
+\ReaderSymbol{proof-th:two}{W}
+  {Span of the five vectors}{Nondegenerate rational space of dimension five}
+  {$W_0+\Q z$.}
+  {}
+  {passage:fifth}
+\ReaderSymbol{proof-th:two}{q}
+  {Component outside the four vectors}{Vector in $W_0^\perp$}
+  {The difference $z-P$, with square $2+2D$.}
+  {}
+  {passage:fifth}
+\ReaderSymbol{proof-th:two}{v}
+  {First vector}{Vector of square two}
+  {The identity matrix.}
+  {}
+  {passage:fifth}
+\ReaderSymbol{proof-th:two}{r}
+  {Isotropic vector}{Matrix of determinant zero}
+  {The difference $F-I$.}
+  {}
+  {passage:fifth}
+\ReaderSymbol{proof-th:two}{g}
+  {First common divisor}{Positive integer}
+  {$\gcd(a,b)$.}
+  {}
+  {passage:fifth}
+\ReaderSymbol{proof-th:two}{j}
+  {Second common divisor}{Positive integer}
+  {$\gcd(c,b)$.}
+  {}
+  {passage:fifth}
+\ReaderSymbol{proof-th:two}{z_i}
+  {Conjugate vector}{Vector of square two}
+  {A conjugate of $z$ whose component in $W_0$ is upper triangular.}
+  {}
+  {passage:fifth}
+\ReaderAlias{proof-th:two}{z_i}{z_1}
+\ReaderAlias{proof-th:two}{z_i}{z_2}
+\ReaderSymbol{proof-th:two}{\epsilon_1}
+  {Sign of a diagonal}{$1$ or $-1$}
+  {The sign that multiplies the whole diagonal $(g,-D/g)$ or $(-D/j,j)$ of a conjugate vector.}
+  {}
+  {passage:fifth}
+\ReaderAlias{proof-th:two}{\epsilon_1}{\epsilon_2}
+\ReaderSymbol{proof-th:two}{E_r}
+  {Unipotent element}{Isometry of $W$}
+  {The element of the unipotent radical of the line of $r$ with the given parameter.}
+  {}
+  {eq:rad}
+
+% --- passage:actions ---
+\ReaderSymbol{passage:actions}{A}
+  {Left matrix}{Matrix of determinant one}
+  {The first matrix of the pair acts by multiplication on the left.}
+  {}
+  {passage:actions}
+\ReaderSymbol{passage:actions}{B'}
+  {Right matrix}{Matrix of determinant one}
+  {The second matrix of the pair acts through its inverse on the right.}
+  {}
+  {passage:actions}
+\ReaderSymbol{passage:actions}{Y}
+  {Matrix acted on}{Matrix in $M_2(\Q)$}
+  {The argument of the action.}
+  {}
+  {passage:actions}
+
+% --- passage:reduction ---
+\ReaderSymbol{passage:reduction}{a}
+  {First entry}{Odd integer}
+  {The first entry of a column to be reduced.}
+  {}
+  {passage:reduction}
+\ReaderSymbol{passage:reduction}{b}
+  {Second entry}{Even integer}
+  {The second entry of a column to be reduced.}
+  {}
+  {passage:reduction}
+\ReaderSymbol{passage:reduction}{g}
+  {Greatest common divisor}{Positive integer}
+  {$\gcd(a,b)$.}
+  {}
+  {passage:reduction}
+\ReaderSymbol{passage:reduction}{t}
+  {Transpose}{Superscript}
+  {Marks the transpose of a row.}
+  {}
+  {passage:reduction}
+
+% --- References ---
+\ReaderSymbol{references}{t}
+  {Size of the smaller subsets}{Integer}
+  {In the title of the cited work, the size of the subsets on one side of the incidence matrix.}
+  {}
+  {references}
+\ReaderSymbol{references}{k}
+  {Size of the larger subsets}{Integer}
+  {In the title of the cited work, the size of the subsets on the other side of the incidence matrix.}
+  {}
+  {references}
